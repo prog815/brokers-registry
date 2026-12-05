@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Реестр лицензий брокеров — справочник</title>
-<meta name="description" content="Справочный снимок реестра лицензий брокеров Банка России. Поиск по ИНН, ОГРН, номеру лицензии, наименованию, адресу. Номер лицензии, дата выдачи, срок действия, статус.">
+<meta name="description" content="Справочный снимок реестра лицензий брокеров Банка России. Поиск по ИНН, ОГРН, номеру лицензии, наименованию, адресу. Номер лицензии, дата выдачи, срок действия, статус, телефоны.">
 <link rel="canonical" href="https://prog815.github.io/brokers-registry/">
 <meta property="og:title" content="Реестр лицензий брокеров — справочник">
 <meta property="og:description" content="Проверка брокерской лицензии по данным Банка России: номер лицензии, дата выдачи, срок действия, ИНН, ОГРН, адрес, телефоны.">
@@ -20,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Реестр лицензий брокеров",
-  "description": "Справочный снимок открытых данных Банка России о лицензиях на осуществление брокерской деятельности: номер лицензии, дата выдачи, срок действия, реквизиты юридического лица (ИНН, ОГРН, наименование, адрес), контактные телефоны.",
+  "description": "Справочный снимок открытых данных Банка России о лицензиях на осуществление брокерской деятельности: номер лицензии, дата выдачи, срок действия, реквизиты юридического лица (ИНН, ОГРН, наименование, адрес), контактные телефоны. В выгрузке нет сайтов, доменов и email.",
   "url": "https://prog815.github.io/brokers-registry/",
   "isPartOf": {
     "@type": "WebSite",
@@ -33,7 +33,8 @@
       "https://m.vk.ru/alekseyenin",
       "https://t.me/AlekseyEnin",
       "https://max.ru/channel_prog815",
-      "https://www.linkedin.com/in/eavprog/"
+      "https://www.linkedin.com/in/eavprog/",
+      "https://x.com/EninAleksey"
     ]
   }
 }
@@ -100,6 +101,7 @@
   a:hover{text-decoration:underline;}
   .wrap{max-width:980px;margin:0 auto;padding:0 14px}
 
+  /* Баннер хаба (v1.0.1 — адаптивный, с тёмной темой) */
   .klassik-banner{display:block;max-width:1200px;margin:0 auto;padding:8px 16px;text-decoration:none;opacity:.9}
   .klassik-banner:hover{opacity:1}
   .klassik-banner img{display:block;width:100%;height:auto}
@@ -126,6 +128,7 @@
     align-items:flex-start;
   }
 
+  /* Селект не растягивается равномерно — по содержимому */
   .filters select{
     flex:0 1 auto;
     width:auto;
@@ -328,6 +331,7 @@
 </head>
 <body>
 
+<!-- Ссылка на центральный хаб (v1.0.1) -->
 <a class="klassik-banner" href="https://prog815.github.io/" title="На главную — все справочники">
   <img src="https://prog815.github.io/banner.svg?v=1.0.1" alt="Экосистема «Классик» — все справочники">
 </a>
@@ -348,7 +352,7 @@
     <div class="searchbar">
       <input id="q" type="text" autocomplete="off" spellcheck="false"
              placeholder="Поиск по наименованию, ИНН, ОГРН или номеру лицензии..."
-             title="Точный поиск: 10 цифр — ИНН, 13 цифр — ОГРН, формат NNN-NNNNN-NNNNNN — номер лицензии.">
+             title="Точный поиск: 10 цифр — ИНН, 13 цифр — ОГРН, формат NNN-NNNNN-NNNNNN — номер лицензии. Статус выбирается фильтром ниже.">
     </div>
     <div class="filters">
       <select id="status-filter" title="Фильтр по статусу лицензии"></select>
@@ -379,23 +383,24 @@
     <div class="links">
       <div>
         <div class="row-label">Источник данных (машиночитаемый снимок):</div>
-        <a href="https://www.cbr.ru/vfs/finmarkets/files/supervision/list_brokers.xlsx" target="_blank" rel="noopener">Банк России — Реестр лицензий брокеров (Excel)</a>
+        <a href="https://cbr.ru/vfs/finmarkets/files/supervision/list_brokers.xlsx" target="_blank" rel="noopener">Банк России — Реестр лицензий брокеров (Excel)</a>
       </div>
       <div>
         <div class="row-label">Первоисточники для сверки:</div>
-        <a href="https://www.cbr.ru/registries/rcb/" target="_blank" rel="noopener">Рынок ценных бумаг на сайте Банка России</a> ·
-        <a href="https://github.com/prog815/brokers-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника">О справочнике</a>
+        <a href="https://cbr.ru/registries/rcb/" target="_blank" rel="noopener">Рынок ценных бумаг на сайте Банка России</a> ·
+        <a href="https://github.com/prog815/brokers-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника (откроется текст README)">О справочнике</a>
       </div>
       <div>
         <div class="row-label">Экосистема проектов:</div>
-        <a href="https://prog815.github.io/" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
+        <a href="https://prog815.github.io/" target="_blank" rel="noopener" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
       </div>
       <div>
         <div class="row-label">Обсуждение проекта и обратная связь:</div>
         <a href="https://m.vk.ru/alekseyenin" target="_blank" rel="me noopener">ВКонтакте</a> ·
         <a href="https://t.me/AlekseyEnin" target="_blank" rel="me noopener">Telegram</a> ·
         <a href="https://max.ru/channel_prog815" target="_blank" rel="me noopener">MAX</a> ·
-        <a href="https://www.linkedin.com/in/eavprog/" target="_blank" rel="me noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/eavprog/" target="_blank" rel="me noopener">LinkedIn</a> ·
+        <a href="https://x.com/EninAleksey" target="_blank" rel="me noopener">X</a>
       </div>
     </div>
 
@@ -403,6 +408,7 @@
       Справочный снимок официального реестра лицензий брокеров Банка России. Номер лицензии хранится строкой с сохранением ведущих нулей (формат <code>NNN-NNNNN-NNNNNN</code>, 16 символов).<br><br>
       В текущей версии — только действующие лицензии. Аннулированные лицензии Банк России публикует отдельным файлом; поддержка этого файла будет добавлена отдельным обновлением справочника.<br><br>
       Отсутствие записи в этом снимке не означает, что лицензия аннулирована: сведения об аннулировании публикуются отдельно.<br><br>
+      В выгрузке Банка России по брокерам нет сайтов и email; справочник показывает только телефоны, указанные в реестре.<br><br>
       Данные обновляются ежедневно.
     </p>
   </footer>
@@ -429,6 +435,9 @@
   var DEFAULT_STATUS = 'Действующая';
   var ALL_STATUS = 'Все статусы';
   var effectiveDefaultStatus = DEFAULT_STATUS;
+
+  // Миграция на хаб: данные читаются отсюда (тот же origin => CORS не нужен)
+  var HUB_DATA = 'https://prog815.github.io/data/brokers/';
 
   var els = {
     q: document.getElementById('q'),
@@ -459,6 +468,19 @@
     if(m10 === 1 && m100 !== 11) return one;
     if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
     return many;
+  }
+
+  // Устойчивое форматирование даты: DD.MM.YYYY проходит как есть, ISO YYYY-MM-DD переформатируется
+  function formatDate(s){
+    if(!s) return '';
+    s = String(s).trim();
+    if(s.indexOf('T') !== -1) s = s.split('T')[0];
+    if(/^\d{2}\.\d{2}\.\d{4}$/.test(s)) return s;
+    var p = s.split('-');
+    if(p.length === 3 && /^\d{4}$/.test(p[0]) && /^\d{2}$/.test(p[1]) && /^\d{2}$/.test(p[2])) {
+      return p[2] + '.' + p[1] + '.' + p[0];
+    }
+    return s;
   }
 
   function highlight(text, tokens){
@@ -503,12 +525,13 @@
     return parsed.length === 1 && (parsed[0].inn || parsed[0].ogrn || parsed[0].license);
   }
 
-  // Haystack НЕ включает поле Статус (оно выбирается фильтром).
+  // Haystack для брокеров: НЕ включает поле Статус (оно выбирается фильтром).
+  // Включает телефоны, потому что это единственный тип контактов в выгрузке.
   function recordBlob(r){
     var parts = [
       r.id, r.license, r.ogrn, r.inn,
       r.name, r.address,
-      r.issue_date, r.term
+      r.issue_date, formatDate(r.issue_date), r.term
     ];
     if(r.phones && r.phones.length) parts.push(r.phones.join(' '));
     return normName(parts.join(' '));
@@ -620,15 +643,19 @@
     els.clearAll.style.display = (hasQuery || hasCode || filtersActive()) ? 'block' : 'none';
   }
 
+  function statusFooterLabel(st){
+    if(st === 'Действующая') return 'действующих';
+    if(st === 'Аннулированная') return 'аннулированных';
+    return String(st || '').toLowerCase();
+  }
+
   async function boot(){
     try{
       startLoadingTicker();
 
-      var base = location.pathname.replace(/index\.html$/, '');
-      if(base.charAt(base.length - 1) !== '/') base += '/';
-
-      var raw = await loadJsonGz(base + 'brokers.json.gz');
-      META = await loadJsonGz(base + 'brokers_meta.json.gz');
+      // Чтение с хаба (миграция v2.0). Тот же origin => без CORS; cache:'no-cache' внутри loadJsonGz.
+      var raw = await loadJsonGz(HUB_DATA + 'brokers.json.gz');
+      META = await loadJsonGz(HUB_DATA + 'brokers_meta.json.gz');
 
       if(!Array.isArray(raw)) throw new Error('bad data shape');
 
@@ -636,17 +663,41 @@
       populateFilters();
 
       if(META){
-        ACT_DATE = META.actualization_date || '—';
+        ACT_DATE = formatDate(META.actualization_date || '—') || '—';
         var n = META.records_count || DATA.length;
         var baseStats = 'В справочнике ' + fmt(n) + ' ' + plural(n, 'запись', 'записи', 'записей') + '.';
 
-        var activeCount = 0;
-        for(var i=0; i<DATA.length; i++){
-          if(DATA[i].status === 'Действующая') activeCount++;
-        }
-
         var parts = [];
-        if(activeCount) parts.push(fmt(activeCount) + ' действующих');
+        var sc = META.status_counts || null;
+
+        if(sc && typeof sc === 'object'){
+          var ordered = ['Действующая', 'Аннулированная'];
+          var seen = {};
+
+          for(var oi=0; oi<ordered.length; oi++){
+            var st = ordered[oi];
+            var cnt = Number(sc[st] || 0);
+            if(cnt > 0){
+              parts.push(fmt(cnt) + ' ' + statusFooterLabel(st));
+              seen[st] = 1;
+            }
+          }
+
+          var extra = Object.keys(sc).filter(function(k){ return !seen[k]; });
+          for(var ei=0; ei<extra.length; ei++){
+            var est = extra[ei];
+            var ecnt = Number(sc[est] || 0);
+            if(ecnt > 0){
+              parts.push(fmt(ecnt) + ' ' + statusFooterLabel(est));
+            }
+          }
+        } else {
+          var activeCount = 0;
+          for(var i=0; i<DATA.length; i++){
+            if(DATA[i].status === 'Действующая') activeCount++;
+          }
+          if(activeCount) parts.push(fmt(activeCount) + ' действующих');
+        }
 
         els.footstats.textContent = baseStats + (parts.length ? ' ' + parts.join(' · ') + '.' : '') + ' Все брокерские лицензии из выгрузки.';
         els.footdate.textContent = 'Данные актуальны на: ' + ACT_DATE;
@@ -660,6 +711,7 @@
       var qParam = urlParams.get('q');
 
       if(codeParam){
+        // Номер лицензии уникален, но защищаемся: показываем ВСЕ совпадения.
         var found = DATA.filter(function(r){ return r.id === codeParam; });
         if(found.length){
           activeDeepLinkCode = codeParam;
@@ -668,6 +720,7 @@
           els.q.value = codeParam;
         }
       } else if(qParam){
+        // Поддержка ?q= (шаринг поискового запроса)
         els.q.value = qParam;
       }
 
@@ -675,6 +728,7 @@
         currentParsed = parseQuery(els.q.value);
         currentPureId = isPureId(currentParsed);
         if(currentPureId){
+          // Чисто-ID-запрос обходит фильтры, чтобы дефолт «Действующая» не спрятал запись.
           els.statusFilter.value = ALL_STATUS;
         }
       }
@@ -814,12 +868,13 @@
     if(status === 'Действующая'){
       return '<span class="status-badge status-active" title="Действующая лицензия по данным выгрузки Банка России">🟢 Действующая</span>';
     }
-    return '<span class="status-badge status-inactive" title="Лицензия аннулирована">🔴 ' + esc(status || 'Недействующая') + '</span>';
+    return '<span class="status-badge status-inactive" title="Недействующая лицензия по данным выгрузки">🔴 ' + esc(status || 'Недействующая') + '</span>';
   }
 
   function detailRow(lbl, val, title, queryTokens){
-    if(!val) return '';
-    return '<div title="' + esc(title) + '"><span class="lbl">' + esc(lbl) + '</span> <span class="val">' + highlight(val, queryTokens) + '</span></div>';
+    var formatted = formatDate(val);
+    if(!formatted) return '';
+    return '<div title="' + esc(title) + '"><span class="lbl">' + esc(lbl) + '</span> <span class="val">' + highlight(formatted, queryTokens) + '</span></div>';
   }
 
   function cardHTML(r, queryTokens){
@@ -834,7 +889,7 @@
       'Статус лицензии: ' + (r.status || '—')
     ];
     if(r.license) shareLines.push('Номер лицензии: ' + r.license);
-    if(r.issue_date) shareLines.push('Дата выдачи: ' + r.issue_date);
+    if(r.issue_date) shareLines.push('Дата выдачи: ' + formatDate(r.issue_date));
     if(r.term) shareLines.push('Срок действия: ' + r.term);
     if(r.inn) shareLines.push('ИНН: ' + r.inn);
     if(r.ogrn) shareLines.push('ОГРН: ' + r.ogrn);
